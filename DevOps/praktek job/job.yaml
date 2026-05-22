@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: job
+metadata:
+  name: analisis-data-job\
+spec:
+  template:
+    spec:
+      container:
+        - name: analisis-data
+          #ganti nama repo nanti
+          image: runyuk/analisis-data-app:v.1.1
+          env:
+            - name: data_nilai
+              value: "85,90,78,92,88"
+      restartPolicy: Never
+  backoffLimit: 2

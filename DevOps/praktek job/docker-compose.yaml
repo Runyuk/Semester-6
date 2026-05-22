@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+
+ app:
+    build: .
+    environment:
+      container_name: analisis_data
+      data_nilai: "85,90,78,92,88"
+    volumes:
+      - .:/app/output
+    command: python app.py
